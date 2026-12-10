@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Transcripts</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d4522a'/><path d='M8 11h16M8 16h11M8 21h14' stroke='white' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="loading" id="loading"></div>
+<div class="app">
+  <header class="top">
+    <button class="iconbtn sidebtn" id="sideBtn" title="フィルタ">☰</button>
+    <div class="brand"><i></i><span>Transcripts</span></div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="全文検索（部分一致・多言語）  例: job   &quot;lost my&quot;   仕事" autocomplete="off" spellcheck="false">
+      <span class="kbd">/</span>
+    </div>
+    <div class="seg" id="role">
+      <button data-v="user" class="on">回答者</button>
+      <button data-v="assistant">インタビュアー</button>
+      <button data-v="all">両方</button>
+    </div>
+    <span class="spacer"></span>
+    <span class="stat" id="stat"></span>
+    <button class="iconbtn" id="randBtn" title="ランダムに並べる (r)">⤨ <span>ランダム</span></button>
+    <button class="iconbtn" id="themeBtn" title="テーマ切替">◐</button>
+  </header>
+  <div class="main">
+    <aside class="col side" id="side"></aside>
+    <section class="col list" id="list"></section>
+    <section class="col reader" id="reader"></section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

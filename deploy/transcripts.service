@@ -1,0 +1,55 @@
+[Unit]
+Description=Transcripts search (public, read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=transcripts
+Group=transcripts
+WorkingDirectory=/srv/transcripts/app
+EnvironmentFile=/etc/transcripts/env
+Environment=TV_PUBLIC=1 TV_BIND=127.0.0.1 TV_PORT=18610 PYTHONDONTWRITEBYTECODE=1
+Environment=TV_DB=/srv/transcripts/data/transcripts.db TV_HOSTNAME=transcripts.1zworks.com
+ExecStart=/usr/bin/python3 -I /srv/transcripts/app/server.py
+Restart=on-failure
+RestartSec=2
+
+# resource caps: this box runs many other services
+CPUQuota=150%
+MemoryHigh=1200M
+MemoryMax=2G
+TasksMax=160
+IOWeight=40
+Nice=5
+LimitNOFILE=4096
+
+# sandbox
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/srv/transcripts
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

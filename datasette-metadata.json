@@ -1,0 +1,13 @@
+{
+  "title": "Transcripts",
+  "databases": {
+    "transcripts": {
+      "tables": {
+        "turns": {"fts_table": "fts", "fts_pk": "rowid", "searchmode": "raw",
+                  "label_column": "text", "description": "発言。検索欄は FTS5 trigram（3文字以上の部分一致）"},
+        "convs": {"description": "会話 1 件 = 1 行。id で自作ビューアと対応"},
+        "tags": {"description": "q は questions.q、main=1 は main ランク"}
+      }
+    }
+  }
+}
